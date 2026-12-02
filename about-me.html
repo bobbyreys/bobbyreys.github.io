@@ -1,320 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me - Bobby Reyes</title>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="css/shared.css">
-    <link rel="stylesheet" href="css/normal-mode.css">
-    <script src="js/shared.js"></script>
-    <style>
-        /* ========================================
-           PAGE-SPECIFIC STYLES - about-me.html
-           Shared styles are in css/shared.css
-           ======================================== */
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me - Bobby Reyes</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/normal-mode.css">
+<style>
+  :root { --ink:#0b1312; --teal:#046660; --mint:#98e58e; --sage:#dff3e6; --pale-sage:#f3f4f4; --white:#ffffff; }
+  :root {
+    --max:1280px; --gutter:32px;
+    --h1:clamp(2rem,3.75vw,3rem);
+    --body:clamp(1rem,1.33vw,1.0625rem);
+    --small:.875rem;
+    --after-h1:24px; --after-h2:18px; --before-action:36px;
+    --section-space:80px;
+  }
+  body { background:var(--white); color:var(--ink); font-family:'Inter',sans-serif; }
+  .rs-wrap { width:100%; max-width:var(--max); margin:0 auto; padding:0 var(--gutter); }
 
-        .normal-mode {
-            transition: opacity 400ms ease-in-out, transform 400ms ease-in-out;
-        }
+  /* ---------- nav (same as the case study) ---------- */
+  nav.rs-nav { position:sticky; top:0; z-index:1000; display:flex; justify-content:space-between; align-items:center; padding:18px max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); background:var(--white); border:0; box-shadow:none; transition:background-color .35s ease; }
+  nav.rs-nav.scrolled { background:var(--white); }
+  .rs-nav .logo-image { height:34px; width:auto; }
+  .rs-nav ul { display:flex; gap:34px; list-style:none; margin:0; padding:0; }
+  .rs-nav ul a { color:var(--ink); text-decoration:none; font:700 12px/1 'Inter',sans-serif; letter-spacing:.15em; text-transform:uppercase; padding:8px 0; border-bottom:1px solid transparent; }
+  .rs-nav ul a::after { display:none; }
+  .rs-nav ul a:hover, .rs-nav ul a:focus-visible, .rs-nav ul a[aria-current] { border-bottom-color:currentColor; }
 
-        .normal-mode:not(.active) {
-            opacity: 0;
-            transform: translateY(20px);
-        }
+  /* ---------- title: white, like the case studies ---------- */
+  .about-head { background:var(--white); padding:72px 0 8px; }
+  .about-label { font:700 12px/1.6 'Inter',sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--teal); margin:0 0 20px; }
+  .about-head h1 { font-family:'DM Serif Text',Georgia,serif; font-weight:400; font-size:var(--h1); line-height:1.2; letter-spacing:0; color:var(--ink); margin:0; text-wrap:balance; }
 
-        .normal-mode.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+  /* ---------- story + photo ---------- */
+  .about-body { padding:40px 0 var(--section-space); }
+  .about-grid { display:grid; grid-template-columns:minmax(0,576px) minmax(0,576px); column-gap:64px; align-items:start; }
+  .about-text p { font-size:var(--body); line-height:1.75; color:rgba(11,19,18,.76); margin:0 0 24px; text-wrap:pretty; }
+  .about-text p:last-of-type { margin-bottom:0; }
+  .about-text .about-places { font-size:var(--small); line-height:1.6; color:var(--teal); margin-top:32px; }
+  .about-places .pl { white-space:nowrap; }
+  .about-places .dot { margin:0 4px; }
+  .about-places strong { color:var(--ink); font-weight:700; }
+  .about-photo { margin:0; }
+  .about-photo img { display:block; width:100%; aspect-ratio:1 / 1; object-fit:cover; border-radius:14px; box-shadow:0 26px 60px rgba(11,19,18,.13); }
 
-        /* Normal Mode Contact */
-        .normal-contact-section {
-            margin-top: 80px;
-        }
+  /* ---------- contact + footer: dark, to match the opening ---------- */
+  .rs-contact { background:var(--ink); color:var(--white); display:flex; flex-direction:column; justify-content:space-between; }
+  .rs-contact .rs-wrap.body { flex:1; display:flex; flex-direction:column; justify-content:center; padding-top:48px; padding-bottom:32px; }
+  .rs-contact h2 { font-family:'DM Serif Text',Georgia,serif; font-weight:400; font-size:clamp(1.6rem,2.8vw,2.25rem); line-height:1.2; letter-spacing:0; margin-bottom:var(--after-h2); }
+  .rs-contact p { font-size:var(--body); line-height:1.75; max-width:46ch; margin-bottom:var(--before-action); color:rgba(255,255,255,.8); }
+  .rs-actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px; }
+  .rs-actions a { text-decoration:none; font-size:15px; }
+  .rs-actions a.address { color:var(--mint); font-size:clamp(1.05rem,1.6vw,1.25rem); line-height:1.5; overflow-wrap:anywhere; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:7px; text-decoration-color:rgba(152,229,142,.45); user-select:all; }
+  .rs-actions a.rs-btn { display:inline-flex; align-items:center; background:#5ccb5c; color:var(--ink); font-weight:600; font-size:15px; line-height:1.2; padding:16px 26px; border-radius:8px; transition:filter .2s ease, transform .2s ease; }
+  .rs-actions a.rs-btn:hover { filter:brightness(1.05); transform:translateY(-1px); }
+  .rs-actions a.address:hover { text-decoration-color:var(--mint); }
+  .rs-actions a:focus-visible, .rs-foot a:focus-visible { outline:2px solid var(--mint); outline-offset:3px; }
+  .rs-wrap.rs-foot { width:calc(100% - 2 * var(--gutter)); max-width:calc(var(--max) - 2 * var(--gutter)); padding-left:0; padding-right:0; }
+  .rs-foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:20px; padding-bottom:20px; border-top:1px solid rgba(255,255,255,.16); font:700 12px/1.6 'Inter',sans-serif; letter-spacing:.15em; text-transform:uppercase; }
+  .rs-foot a { color:inherit; text-decoration:none; margin-left:22px; }
+  .rs-foot a:hover { color:var(--mint); }
+  .rs-foot span:last-child a:first-child { margin-left:0; }
 
-        .normal-contact-links {
-            display: flex;
-            gap: 32px;
-            margin-top: 16px;
-            flex-wrap: wrap;
-        }
 
-        .normal-contact-link {
-            color: #000;
-            text-decoration: none;
-            font-size: 17px;
-            font-weight: 400;
-            font-family: 'Inter', sans-serif;
-            border-bottom: 1px solid #000;
-            padding-bottom: 2px;
-            transition: opacity 0.2s ease;
-        }
+  /* ---------- bike: rides the line above the footer links ---------- */
+  .rs-contact { overflow-x:clip; }
+  .rs-foot-band { position:relative; }
+  .footer-bike-track { position:absolute; top:0; left:0; right:0; height:0; pointer-events:none; }
+  .footer-bike { position:absolute; bottom:2px; left:-80px; width:58px; height:40px; color:var(--mint); pointer-events:auto; cursor:pointer; background:none; border:0; padding:0; }
+  .footer-bike svg { display:block; width:100%; height:100%; overflow:visible; }
+  .footer-bike .wheel, .footer-bike .crank { transform-box:fill-box; transform-origin:center; }
+  .footer-bike.is-riding { animation:bike-ride 6.5s cubic-bezier(.22,.7,.3,1) forwards, bike-hop .5s ease-out 6.5s; }
+  .footer-bike.is-riding .wheel { animation:bike-spin 6.5s cubic-bezier(.22,.7,.3,1) forwards; }
+  .footer-bike.is-riding .crank { animation:bike-crank 6.5s cubic-bezier(.22,.7,.3,1) forwards; }
+  @keyframes bike-ride { from { left:-80px; } to { left:calc(100% - 175px); } }
+  @keyframes bike-hop { 0% { transform:translateY(0); } 40% { transform:translateY(-6px); } 100% { transform:translateY(0); } }
+  @keyframes bike-spin { from { transform:rotate(0); } to { transform:rotate(5000deg); } }
+  @keyframes bike-crank { from { transform:rotate(0); } to { transform:rotate(2500deg); } }
+  @media (prefers-reduced-motion:reduce) {
+    .footer-bike, .footer-bike.is-riding { left:calc(100% - 175px); animation:none; }
+    .footer-bike.is-riding .wheel, .footer-bike.is-riding .crank { animation:none; }
+  }
 
-        .normal-contact-link:hover {
-            opacity: 0.7;
-        }
-
-        /* ========================================
-           PAGE-SPECIFIC NORMAL MODE STYLES - about-me.html
-           Common normal mode styles are in css/normal-mode.css
-           ======================================== */
-
-        /* Remove hero bottom padding since content is in separate section */
-        .normal-hero {
-            padding-bottom: 0;
-        }
-
-        /* About section specific to about-me */
-        .normal-about-section {
-            padding: 0 0 80px 0;
-            margin-top: 0;
-        }
-
-        /* Intro frames (specific to about-me) */
-        .normal-intro-frames-container {
-            max-width: 500px;
-            margin-bottom: 80px;
-        }
-
-        .normal-intro-photo-frame {
-            background: #f5f5f5;
-            border-radius: 8px;
-            aspect-ratio: 3/4;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #cccccc;
-            font-size: 16px;
-            font-family: 'Inter', sans-serif;
-        }
-
-        /* Hero photo specific to about-me */
-        .normal-hero-photo {
-            width: 100%;
-            max-width: 500px;
-            aspect-ratio: 3/4;
-            background: #f0f0f0;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #cccccc;
-            font-size: 16px;
-        }
-
-        /* Contact section override */
-        .normal-contact-section {
-            padding: 80px 0;
-        }
-
-        /* Responsive overrides specific to about-me */
-        @media (max-width: 1024px) {
-            .normal-intro-frames-container {
-                max-width: 100%;
-                margin-bottom: 60px;
-            }
-
-            .normal-about-section {
-                padding: 0 0 60px 0;
-            }
-
-            .normal-contact-section {
-                padding: 60px 0;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .cta-button {
-                display: block;
-                width: 100%;
-                max-width: 100%;
-                text-align: center;
-                box-sizing: border-box;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .normal-about-section {
-                padding: 0 0 60px 0;
-            }
-        }
-        /* Normal Mode Profile Photo */
-        .normal-hero-photo {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .profile-photo {
-            border: none;
-            outline: none;
-        }
-    
-        /* Footer bike */
-        footer {
-            position: relative;
-        }
-        
-        .footer-bike-track {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 0;
-            pointer-events: none;
-        }
-        
-        .footer-bike {
-            position: absolute;
-            bottom: 2px;
-            left: -80px;
-            width: 58px;
-            height: 40px;
-            color: var(--teal-dark);
-            pointer-events: auto;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 0;
-        }
-        
-        .footer-bike svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-            overflow: visible;
-        }
-        
-        .footer-bike .wheel,
-        .footer-bike .crank {
-            transform-box: fill-box;
-            transform-origin: center;
-        }
-        
-        .footer-bike.is-riding {
-            animation: bike-ride 6.5s cubic-bezier(0.22, 0.7, 0.3, 1) forwards,
-                       bike-hop 0.5s ease-out 6.5s;
-        }
-        
-        .footer-bike.is-riding .wheel {
-            animation: bike-spin 6.5s cubic-bezier(0.22, 0.7, 0.3, 1) forwards;
-        }
-        
-        .footer-bike.is-riding .crank {
-            animation: bike-crank 6.5s cubic-bezier(0.22, 0.7, 0.3, 1) forwards;
-        }
-        
-        @keyframes bike-ride {
-            from { left: -80px; }
-            to   { left: calc(100% - 175px); }
-        }
-        
-        @keyframes bike-hop {
-            0%   { transform: translateY(0); }
-            40%  { transform: translateY(-6px); }
-            100% { transform: translateY(0); }
-        }
-        
-        @keyframes bike-spin {
-            from { transform: rotate(0deg); }
-            to   { transform: rotate(5000deg); }
-        }
-        
-        @keyframes bike-crank {
-            from { transform: rotate(0deg); }
-            to   { transform: rotate(2500deg); }
-        }
-        
-        @media (prefers-reduced-motion: reduce) {
-            .footer-bike,
-            .footer-bike.is-riding {
-                left: calc(100% - 175px);
-                animation: none;
-            }
-        
-            .footer-bike.is-riding .wheel,
-            .footer-bike.is-riding .crank {
-                animation: none;
-            }
-        }
-        
-        @media (max-width: 1024px) {
-            @keyframes bike-ride {
-                from { left: -80px; }
-                to   { left: calc(100% - 115px); }
-            }
-        }
-    </style>
+  @media (max-width:1100px) { .about-grid { column-gap:48px; } }
+  @media (max-width:860px) {
+    :root { --gutter:22px; --after-h2:20px; --before-action:36px; --section-space:56px; }
+    nav.rs-nav { padding:14px var(--gutter); }
+    .rs-nav .logo-image { height:26px; }
+    .rs-nav ul { gap:20px; }
+    .about-head { padding:56px 0 8px; }
+    .about-grid { grid-template-columns:minmax(0,1fr); row-gap:40px; }
+    .about-photo { order:-1; }
+    .about-photo img { aspect-ratio:4 / 3; object-position:50% 30%; }
+    @keyframes bike-ride { from { left:-80px; } to { left:calc(100% - 115px); } }
+  }
+</style>
 </head>
 <body>
-    <!-- Normal Mode -->
-    <div class="normal-mode active" id="normalMode">
-        <nav>
-            <div class="nav-container">
-                <a href="index.html" class="logo">
-                    <img src="Bobby_Reyes.png" alt="Bobby Reyes" class="logo-image">
-                </a>
-                <div class="nav-right">
-                    <ul class="nav-links">
-                        <li><a href="index.html#work">Work</a></li>
-                        <li><a href="about-me.html">About</a></li>
-                        <li><a href="reyes-2026.pdf" target="_blank">Resume</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
+<div class="normal-mode active">
+<nav class="rs-nav" id="rsNav">
+  <a href="index.html" class="logo"><img src="Bobby_Reyes.png" alt="Bobby Reyes" class="logo-image"></a>
+  <ul>
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="about-me.html" aria-current="page">About</a></li>
+    <li><a href="reyes-2026.pdf" target="_blank">Resume</a></li>
+  </ul>
+</nav>
 
-        <!-- Hero Section -->
-        <section class="normal-hero">
-            <div class="normal-container">
-                <p class="normal-intro-small">Hey there</p>
-            </div>
-        </section>
+<header class="about-head">
+  <div class="rs-wrap">
+    <h1>I&rsquo;ve always been a builder.</h1>
+  </div>
+</header>
 
-        <!-- About Section - Two Columns -->
-        <section class="normal-about-section">
-            <div class="normal-container">
-                <div class="normal-about-grid">
-                    <!-- Left Column - Content -->
-                    <div>
-                        <p class="normal-section-text">
-                            I've spent 10+ years designing for complex systems, the kind where people are juggling multiple platforms, every workflow has dependencies, and one bad decision can create real operational cost. My background in psychology is basically the lens I design through, it helps shape how I approach research and user behavior.
-                        </p>
+<main class="about-body">
+  <div class="rs-wrap about-grid">
+    <div class="about-text">
+      <p>Outside of design, I&rsquo;m usually outdoors, and when I&rsquo;m not, I&rsquo;m building bikes and making beats on vintage drum machines. I like hands-on gear where every piece has a job and the whole setup has to work together, and design works the same way for&nbsp;me.</p>
+      <p>My psychology background taught me to start with how people think and behave. I&rsquo;ve spent 10+ years applying that to complex systems, the kind where people juggle multiple platforms and one bad decision creates real operational cost.</p>
+      <p>UX looks different now, and I&rsquo;ve adapted with it. An AI assisted workflow means more options explored before committing to a UI, prototypes in front of stakeholders sooner, and patterns in research surfacing faster. I work alongside product on their prototypes too, and the decisions about what to build stay mine.</p>
+      <p>Decisions only land when a team gets behind them, and teaching is where I learned how. It sharpened how I think about communication, feedback, and making complex ideas easy to follow, which matters more now that AI can generate the options but not the buy-in.</p>
+      <p class="about-places"><span class="pl">Chicago, IL <span class="dot" aria-hidden="true">&bull;</span></span> <span class="pl">Austin, TX <span class="dot" aria-hidden="true">&bull;</span></span> <span class="pl">Bridgman, MI <span class="dot" aria-hidden="true">&bull;</span></span> <span class="pl">Tulsa, OK <span class="dot" aria-hidden="true">&bull;</span></span> <span class="pl"><strong>Milwaukee, WI</strong></span></p>
+    </div>
+    <figure class="about-photo"><img src="about-photo.jpg" alt="Bobby Reyes, product designer"></figure>
+  </div>
+</main>
 
-                        <p class="normal-section-text">
-                            I cover the whole design process, from research and strategy through execution. But I'm just as into the unglamorous stuff, like documentation, clear handoffs, reusable patterns, and making sure research actually shapes what gets built. My time teaching sharpened how I think about communication, feedback, and making complex ideas easy to follow, especially after I started building my own challenges and workshops on top of the assigned curriculum to help students upskill faster than the program alone would. I also lean on AI tools for research synthesis and rapid prototyping.
-                        </p>
-
-                        <p class="normal-section-text">
-                            Outside of design, I'm building bikes, restoring vintage drum machines, or reading movie scripts for story structure. Staying curious keeps me open to worlds outside UX.
-                        </p>
-                        <p class="normal-location-list">
-                            Chicago, IL • Austin, TX • Bridgman, MI • Tulsa, OK • <span style="font-weight: 700; color: #1a1a1a;">Milwaukee, WI</span>
-                        </p>
-
-                        <a href="mailto:yesbobbyreyes@gmail.com" class="cta-button">Contact me</a>
-                    </div>
-
-                    <!-- Right Column - Photo -->
-                    <div>
-                        <div style="width: 100%; height: 100%;">
-                            <img src="me-photo.png"
-                                 alt="Bobby Reyes - Product Designer"
-                                 class="profile-photo normal-profile-photo"
-                                 style="width: 100%;
-                                        height: 100%;
-                                        object-fit: cover;
-                                        border-radius: 8px;">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer id="contact">
-            <div class="footer-bike-track" aria-hidden="true">
-                <button type="button" class="footer-bike" id="footerBike" tabindex="-1">
+<section class="rs-contact" id="contact">
+  <div class="rs-wrap body">
+    <h2>Get in touch</h2>
+    <p>Building something cool? Let&rsquo;s chat.</p>
+    <div class="rs-actions">
+      <a class="rs-btn" href="mailto:yesbobbyreyes@gmail.com">Email me</a>
+    </div>
+  </div>
+  <div class="rs-foot-band">
+    <div class="footer-bike-track" aria-hidden="true"><button type="button" class="footer-bike" id="footerBike" tabindex="-1">
                     <svg viewBox="6 4 80 55" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <g class="wheel">
                             <circle cx="23" cy="43" r="14.5"/>
@@ -335,71 +158,34 @@
                             <path d="M44 38V52M41.5 38H46.5M41.5 52H46.5" stroke-width="1.8"/>
                         </g>
                     </svg>
-                </button>
-            </div>
-            
-            <div class="footer-content">
-                <p class="footer-copyright">© 2026 Bobby Reyes</p>
-                <div class="footer-icons">
-                    <a href="mailto:yesbobbyreyes@gmail.com" class="footer-icon" aria-label="Email">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512" fill="currentColor">
-                            <path d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/>
-                        </svg>
-                    </a>
-                    <a href="reyes-2026.pdf" target="_blank" class="footer-icon" aria-label="Resume">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 384 512" fill="currentColor">
-                            <path d="M0 64C0 28.7 28.7 0 64 0L213.5 0c17 0 33.3 6.7 45.3 18.7L365.3 125.3c12 12 18.7 28.3 18.7 45.3L384 448c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zm208-5.5l0 93.5c0 13.3 10.7 24 24 24L325.5 176 208 58.5zM120 256c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0zm0 96c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0z"/>
-                        </svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/bobbyreys/" target="_blank" class="footer-icon" aria-label="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                        </svg>
-                    </a>
-                    <a href="https://www.behance.net/bobbyreys1465" target="_blank" class="footer-icon" aria-label="Behance">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
-                        </svg>
-                    </a>
-                    <a href="https://github.com/bobbyreys" target="_blank" class="footer-icon" aria-label="GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </footer>
+                </button></div>
+    <div class="rs-wrap rs-foot">
+    <span>&copy; 2026 Bobby Reyes</span>
+    <span><a href="https://www.linkedin.com/in/bobbyreys/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/bobbyreys1465" target="_blank" rel="noopener">Behance</a><a href="https://github.com/bobbyreys" target="_blank" rel="noopener">GitHub</a></span>
     </div>
+  </div>
+</section>
+</div>
 
-    <script>
-        (function () {
-            var footer = document.getElementById('contact');
-            var bike = document.getElementById('footerBike');
-            if (!footer || !bike) return;
+<script>
+(function () {
+  var nav = document.getElementById('rsNav');
+  function paint() { nav.classList.toggle('scrolled', window.scrollY > 8); }
+  addEventListener('scroll', paint, { passive: true });
+  paint();
 
-            function ride() {
-                bike.classList.remove('is-riding');
-                void bike.offsetWidth;
-                bike.classList.add('is-riding');
-            }
-
-            if ('IntersectionObserver' in window) {
-                var seen = false;
-                new IntersectionObserver(function (entries, obs) {
-                    entries.forEach(function (e) {
-                        if (e.isIntersecting && !seen) {
-                            seen = true;
-                            ride();
-                            obs.disconnect();
-                        }
-                    });
-                }, { threshold: 0.6 }).observe(footer);
-            } else {
-                ride();
-            }
-
-            bike.addEventListener('click', ride);
-        })();
-    </script>
+  var footer = document.getElementById('contact');
+  var bike = document.getElementById('footerBike');
+  if (!footer || !bike) return;
+  function ride() { bike.classList.remove('is-riding'); void bike.offsetWidth; bike.classList.add('is-riding'); }
+  if ('IntersectionObserver' in window) {
+    var seen = false;
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (e) { if (e.isIntersecting && !seen) { seen = true; ride(); obs.disconnect(); } });
+    }, { threshold: 0.6 }).observe(footer);
+  } else { ride(); }
+  bike.addEventListener('click', ride);
+})();
+</script>
 </body>
 </html>

@@ -3,101 +3,7 @@
 // Used across all pages
 // ========================================
 
-// ========================================
-// LIGHTBOX FUNCTIONALITY
-// Full-screen image viewer for project pages
-// ========================================
-
-document.addEventListener('DOMContentLoaded', function() {
-    // Only enable lightbox on project detail pages (not on homepage/work page)
-    const isProjectPage = document.querySelector('.project-header');
-    if (!isProjectPage) return;
-
-    // Create lightbox element
-    const lightbox = document.createElement('div');
-    lightbox.className = 'lightbox';
-    lightbox.innerHTML = `
-        <button class="lightbox-close" aria-label="Close lightbox">&times;</button>
-        <img src="" alt="">
-    `;
-    document.body.appendChild(lightbox);
-
-    const lightboxImg = lightbox.querySelector('img');
-    const closeBtn = lightbox.querySelector('.lightbox-close');
-
-    // Handle hero images - make image clickable
-    const heroImages = document.querySelectorAll('.hero-image-container img');
-    heroImages.forEach(img => {
-        if (img.src && !img.src.includes('[')) {
-            img.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                lightboxImg.src = this.src;
-                lightboxImg.alt = this.alt || 'Project image';
-                lightbox.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            });
-        }
-    });
-
-    // Handle feature showcase and figure images - make image clickable
-    const featureImages = document.querySelectorAll('.feature-image img, .figure-single img, .figure-frame img');
-    featureImages.forEach(img => {
-        if (img.src && !img.src.includes('[')) {
-            img.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                lightboxImg.src = this.src;
-                lightboxImg.alt = this.alt || 'Project image';
-                lightbox.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            });
-        }
-    });
-
-    // Handle design cards - make entire card clickable
-    const designCards = document.querySelectorAll('.design-card');
-    designCards.forEach(card => {
-        const img = card.querySelector('img');
-        if (img && img.src && !img.src.includes('[')) {
-            card.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                lightboxImg.src = img.src;
-                lightboxImg.alt = img.alt || 'Project image';
-                lightbox.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            });
-        }
-    });
-
-    // Close lightbox function
-    function closeLightbox() {
-        lightbox.classList.remove('active');
-        document.body.style.overflow = ''; // Restore scrolling
-        // Small delay before clearing src to allow fade out
-        setTimeout(() => {
-            lightboxImg.src = '';
-        }, 200);
-    }
-
-    // Close on X button click
-    closeBtn.addEventListener('click', closeLightbox);
-
-    // Close on background click (clicking outside image)
-    lightbox.addEventListener('click', function(e) {
-        if (e.target === lightbox) {
-            closeLightbox();
-        }
-    });
-
-    // Close on ESC key
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-            closeLightbox();
-        }
-    });
-});
+// (lightbox moved to viewer.js in this mock)
 
 // ========================================
 // SCROLL REVEAL
@@ -152,7 +58,8 @@ document.addEventListener('DOMContentLoaded', function() {
     let lastActiveId = null;
 
     function updateActiveSection() {
-        const offset = mainNav.offsetHeight + sectionNav.offsetHeight + 1;
+        // measure from the strip's actual bottom edge, so it stays accurate when the main nav has slid away
+        const offset = sectionNav.getBoundingClientRect().bottom + 1;
         let current = targets[0];
         for (const target of targets) {
             if (target.getBoundingClientRect().top - offset <= 0) {
